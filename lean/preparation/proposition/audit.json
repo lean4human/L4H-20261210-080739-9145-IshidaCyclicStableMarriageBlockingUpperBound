@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For n = 1 the product contains the single ordered pair (0, 0). Its numeric labels agree while its agents belong to opposite sides.",
+      "clause": "labels",
+      "conclusion": "The unfiltered Lean universe is the ordered product Fin n × Fin n, so filtering can test every man–woman pair.",
+      "definitions": "The first Fin n coordinate labels a man and the second Fin n coordinate labels a woman, as in the two lists of agents in §1.1, p. 1.",
+      "dependencies": "Fin n and the finite product universe come from Mathlib. The product coordinates are passed to blocks in man–woman order.",
+      "hypotheses": "Both sides have cardinality n and share the indexing set from zero through n − 1.",
+      "nonvacuity": "For every positive n, zero is a valid label on each side, so the ordered product is inhabited.",
+      "quantifiers": "For each positive n, g and h each range independently over all n labels.",
+      "scope_and_credit": "Ishida specifies two equal-size sets in §1.1, p. 1. The shared Lean label type implements their separate roles by position.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When h < g the signed difference wraps to a nonnegative residue. For h = g the ranks are one and n, which both equal one when n = 1.",
+      "clause": "cyclic-ranks",
+      "conclusion": "The formulas implement equation (1) with rM taking g then h and rW taking h then g. Both assign lower numbers to better partners.",
+      "definitions": "Both functions use the same integer residue of h − g modulo n. The man receives that residue plus one and the woman receives n minus that residue.",
+      "dependencies": "The signed Int subtraction occurs before Int remainder and preserves the negative offsets required by the cyclic order.",
+      "hypotheses": "The positive modulus places the residue between zero and n − 1. The matching plays no role in defining the ranks.",
+      "nonvacuity": "With positive n the residue is defined for every pair. Holding either agent fixed gives each rank from one through n exactly once.",
+      "quantifiers": "The two ranks are defined for every ordered man–woman pair in the profile C_n at each positive n.",
+      "scope_and_credit": "Ishida defines the cyclic profile in §1.1, p. 2, equation (1), and explains the rank order in §1.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 the unique bijection is included. At any size, fixed labels are permitted assignments between the two sides.",
+      "clause": "complete-matching",
+      "conclusion": "Lean uses μ g for the woman assigned to g and μ.symm h for the man assigned to h.",
+      "definitions": "The same label set identifies the two sides, so a complete man-to-woman bijection is represented by Equiv.Perm (Fin n).",
+      "dependencies": "The inverse and its bijectivity come from Equiv.Perm, which supplies the partner used in each strict comparison.",
+      "hypotheses": "Completeness is expressed by the bijection type. The statement applies to every such choice of μ.",
+      "nonvacuity": "The identity equivalence is a complete matching at every positive n and witnesses that the quantified family is inhabited.",
+      "quantifiers": "For each size allowed by 1 ≤ n, the target ranges over every equivalence from Fin n to itself.",
+      "scope_and_credit": "The opening of Ishida §1.1, p. 1, specifies a bijection. The universal upper bound applies to this entire family.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For an assigned pair h = μ g, both comparisons reduce to a rank compared strictly with itself, which excludes that pair.",
+      "clause": "strict-blocking",
+      "conclusion": "The Lean conjunction of strict inequalities implements mutual strict improvement over both assigned partners.",
+      "definitions": "The man compares his rank of h with his rank of μ g. The woman compares her rank of g with her rank of μ.symm h.",
+      "dependencies": "The comparisons use the two cyclic rank definitions and the inverse of the same complete matching.",
+      "hypotheses": "Both sides have strict preferences and lower ranks are preferred, so blocking requires both smaller-rank comparisons.",
+      "nonvacuity": "The predicate admits actual blocking pairs. Theorem 5.3 supplies a matching with one blocking pair at n = 3.",
+      "quantifiers": "The two comparisons apply to each ordered pair (g, h) for the currently quantified complete matching μ.",
+      "scope_and_credit": "Ishida gives mutual improvement in §1.1, p. 1, and its rank-complement form in §1.2, p. 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty blocking set yields zero. This includes the sole matching at n = 1 and every identity matching.",
+      "clause": "count",
+      "conclusion": "The cardinality counts exactly the pairs whose two strict comparisons hold, which is the source function B at C_n.",
+      "definitions": "B is the natural cardinality of the finite set obtained by filtering the ordered product by blocks for μ.",
+      "dependencies": "Mathlib supplies Finset.univ, filter and card. Their use leaves the source count independent of a choice of representative ordering.",
+      "hypotheses": "The two finite sides come from Fin n, and classical decidability permits filtering by the blocking predicate.",
+      "nonvacuity": "The identity is one input and the n = 3 polarized witness of Theorem 5.3 gives a positive count for another input.",
+      "quantifiers": "For a given μ at positive n, counting ranges over every element of Fin n × Fin n exactly once.",
+      "scope_and_credit": "Ishida introduces the per-matching count in §1.1, p. 1. Taking its maximum over μ is the next operation in the paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The bound is zero at n = 1 or 2. The unique matching at n = 1 and both permutations at n = 2 are canonical shifts, which Proposition 2.3 shows are stable.",
+      "clause": "upper-bound",
+      "conclusion": "The target proves at most the floor for each matching. Since all matchings form a finite nonempty set, this is equivalent to the bound on β(C_n) in §8.",
+      "definitions": "The left side is the natural blocking-pair count. The natural quotient of (n − 1) squared by four gives the mathematical floor.",
+      "dependencies": "The target depends on the cyclic ranks, blocking predicate, finite count and natural arithmetic. Theorem 5.3 supplies the literature construction for the resulting equality.",
+      "hypotheses": "The premise is positive size and the matching belongs to the cyclic rank profile through the definition of B.",
+      "nonvacuity": "Every positive n has at least an identity matching. Theorem 5.3 attains the right side, including the positive value one at n = 3.",
+      "quantifiers": "The outer quantifier is over natural n with 1 ≤ n. The inner quantifier ranges over every complete matching in C_n at that size.",
+      "scope_and_credit": "Ishida poses the upper bound in §7.1 and §8 and proves attainment in Theorem 5.3. The fixed TrureTuring result proves the universal upper direction.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b8422fc5ecaf9e7f716b91c30f0a3639d90b1fb9ec5db457a2782d4c7f02718b",
+  "repository": "lean4human/L4H-20261210-080739-9145-IshidaCyclicStableMarriageBlockingUpperBound",
+  "reviewer_operation": "site-review-lzbwHcCEml6YW0gn1AV_9tvABoPmVlCYv0sYY5iCsPk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I compared the entire frozen original statement and definitions with Ishida §1.1, pp. 1–2, §1.2, p. 2, and equation (1). The six clauses cover the two labeled sides, both cyclic rank formulas, the complete matching and its inverse, strict preference on both sides, the exact ordered-pair count and the universal floored upper bound. Section 8 bounds the maximum of the same finite nonempty family. The paragraph after Proposition 7.1 identifies this as the open arc-lemma question and Theorem 5.3 separately supplies the attaining construction.",
+  "source_digest": "17c2818756a2019d21b2b59a36a3d507f2b474ac46cb2bca23a9fbddaae35038",
+  "target_id": "proposition"
+}
