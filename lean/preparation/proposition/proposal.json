@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Label the $n$ men and the $n$ women on each side by $0,\\ldots,n-1$.",
+      "id": "labels",
+      "lean_fragment": "fun gh : Fin n × Fin n => IshidaCyclicBlocking.blocks μ gh.1 gh.2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In $C_n$ the ranks are given by\n\n$$r_M(g,h)=((h-g)\\bmod n)+1,\\qquad r_W(h,g)=n-((h-g)\\bmod n).$$\n\nThe residue lies in $\\{0,\\ldots,n-1\\}$, and smaller ranks are preferred.",
+      "id": "cyclic-ranks",
+      "lean_fragment": "def IshidaCyclicBlocking.rM {n : ℕ} (g h : Fin n) : ℤ :=\n  ((h.val : ℤ) - g.val) % (n : ℤ) + 1\n\ndef IshidaCyclicBlocking.rW {n : ℕ} (h g : Fin n) : ℤ :=\n  (n : ℤ) - ((h.val : ℤ) - g.val) % (n : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A complete matching $\\mu$ is a bijection from men to women.",
+      "id": "complete-matching",
+      "lean_fragment": "∀ μ : Equiv.Perm (Fin n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$r_M(g,h)<r_M(g,\\mu(g))\\qquad\\text{and}\\qquad r_W(h,g)<r_W(h,\\mu^{-1}(h)).$$",
+      "id": "strict-blocking",
+      "lean_fragment": "  IshidaCyclicBlocking.rM g h < IshidaCyclicBlocking.rM g (μ g) ∧\n    IshidaCyclicBlocking.rW h g < IshidaCyclicBlocking.rW h (μ.symm h)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The count $B_{C_n}(\\mu)$ includes exactly the ordered pairs $(g,h)$ for which",
+      "id": "count",
+      "lean_fragment": "noncomputable def IshidaCyclicBlocking.B {n : ℕ} (μ : Equiv.Perm (Fin n)) : ℕ := by\n  classical\n  exact (Finset.univ.filter (fun gh : Fin n × Fin n => IshidaCyclicBlocking.blocks μ gh.1 gh.2)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every positive integer $n$ and every complete matching $\\mu$ in the cyclic Hollow-Shell preference profile $C_n$, is the number of blocking pairs bounded by\n\n$$B_{C_n}(\\mu)\\le \\left\\lfloor\\frac{(n-1)^2}{4}\\right\\rfloor\\,?$$",
+      "id": "upper-bound",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n → ∀ μ : Equiv.Perm (Fin n), IshidaCyclicBlocking.B μ ≤ (n - 1)^2 / 4",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9bcf7ebe890621cae3270e766c02b89ed8ac73b0",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target expresses the inequality for every positive size and every complete matching, using the cyclic ranks, mutual strict preference and finite ordered-pair count.",
+      "credit": "Yoshiteru Ishida poses the upper-bound problem in §§7.1 and 8 and proves attainment in Theorem 5.3. The pinned TrureTuring declaration proves the universal cyclic upper bound.",
+      "motivation": "Determine how many blocking pairs a complete matching can have in Ishida’s cyclic Hollow-Shell profile. With the attaining construction, the upper bound determines the exact cyclic maximum.",
+      "statement": "For every positive integer $n$ and every complete matching $\\mu$ in the cyclic Hollow-Shell preference profile $C_n$, is the number of blocking pairs bounded by\n\n$$B_{C_n}(\\mu)\\le \\left\\lfloor\\frac{(n-1)^2}{4}\\right\\rfloor\\,?$$",
+      "title": "Ishida’s Arc-Lemma Upper Bound for Cyclic Stable Marriage"
+    },
+    "zh": {
+      "contribution": "Lean 命题对所有正整数规模和所有完备匹配量化，用循环名次、双方严格偏好及有序对计数表述原文上界。",
+      "credit": "Yoshiteru Ishida 在第 7.1 节和第 8 节提出上界问题，并在定理 5.3 证明该界可达到。固定版本的 TrureTuring 声明证明循环型的普遍上界。",
+      "motivation": "确定 Ishida 的循环空壳偏好配置中，完备匹配最多能有多少阻塞对。上界与原文达到该界的构造合在一起给出精确最大值。",
+      "statement": "对任意正整数 $n$，在循环空壳（Hollow-Shell）偏好配置 $C_n$ 中，任意完备匹配 $\\mu$ 的阻塞对数是否满足\n\n$$B_{C_n}(\\mu)\\le \\left\\lfloor\\frac{(n-1)^2}{4}\\right\\rfloor\\,?$$",
+      "title": "Ishida 循环稳定婚姻问题的弧引理上界"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-080739-9145-IshidaCyclicStableMarriageBlockingUpperBound",
+  "review_scope": {
+    "boundary_cases": "At n = 1 and n = 2 the right hand side is zero and all permutations are stable shifts. The premise 1 ≤ n excludes the zero-size case.",
+    "correspondence": {
+      "conclusion": "The blocking-pair count for each matching is at most the floor of (n − 1) squared divided by four, encoded by natural-number division.",
+      "correspondence": "The maximum β(C_n) is over the same finite nonempty family used by the Lean universal quantifier. Its upper bound is equivalent to the pointwise upper bound.",
+      "definitions": "Section 1.1 defines complete matchings, blocking pairs and their count. Equation (1) gives both cyclic ranks, and §1.2 fixes smaller rank as better.",
+      "hypotheses": "The positive natural size n indexes two equally large, strictly ranked complete sides. The matchings quantified are all bijections for the cyclic profile specified by equation (1).",
+      "reviewer": "site-review-lzbwHcCEml6YW0gn1AV_9tvABoPmVlCYv0sYY5iCsPk",
+      "scope": "This records the cyclic upper direction. Together with Ishida’s attaining construction, it determines β(C_n). The comparison of different strict profiles is a separate Shield-Core question.",
+      "source_statement": "After Proposition 7.1, Ishida asks whether the polarized matching is maximum-blocking. Section 8 states the corresponding upper bound on the cyclic maximum β(C_n)."
+    },
+    "dependencies": "The frozen target imports Mathlib for finite label sets, permutations, filtering and integer and natural arithmetic. The separate solution imports the fixed TrureTuring theorem.",
+    "domains": "Both labeled sides use Fin n, each complete matching is an Equiv.Perm (Fin n), ranks are integer-valued and the count and bound are natural-valued.",
+    "nonvacuity": "The identity exists at each positive size, and Ishida’s polarized matching has one blocking pair at size three, where the bound is positive.",
+    "preparer": "site-publication-9bcf7ebe890621cae3270e766c02b89ed8ac73b0",
+    "reviewer": "site-review-lzbwHcCEml6YW0gn1AV_9tvABoPmVlCYv0sYY5iCsPk",
+    "source_sha256": "17c2818756a2019d21b2b59a36a3d507f2b474ac46cb2bca23a9fbddaae35038",
+    "target_digest": "3645a35878ed34fb6d0f6a11d391e13b822c2ef2d4dfa75a9da3a62dfca94691"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Yoshiteru Ishida"
+    ],
+    "locator": "§7.1, paragraph after Proposition 7.1, p. 8, “the open arc-lemma upper-bound problem.” The inequality is stated in §8, p. 10.",
+    "path": "README.md",
+    "prior_credit": "Ishida states the upper-bound problem in §7.1 and §8 and constructs a matching attaining the bound in Theorem 5.3. TrureTuring proves the upper bound for every positive size and every complete matching in D5.S3.Combinatorics.Graph.CyclicStableMarriageBlockingBound.result at revision 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+    "revision": "9bcf7ebe890621cae3270e766c02b89ed8ac73b0",
+    "sha256": "17c2818756a2019d21b2b59a36a3d507f2b474ac46cb2bca23a9fbddaae35038"
+  },
+  "source_digest": "17c2818756a2019d21b2b59a36a3d507f2b474ac46cb2bca23a9fbddaae35038",
+  "sources": {
+    "README.md": {
+      "sha256": "17c2818756a2019d21b2b59a36a3d507f2b474ac46cb2bca23a9fbddaae35038"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/- The rank and count definitions follow TrureTuring's\n   D5/S3/Combinatorics/Graph/CyclicStableMarriageBlockingBound.lean\n   at 1161e97e2525bf5f234321685d4420c8c52f30a4. -/\n\ndef IshidaCyclicBlocking.rM {n : ℕ} (g h : Fin n) : ℤ :=\n  ((h.val : ℤ) - g.val) % (n : ℤ) + 1\n\ndef IshidaCyclicBlocking.rW {n : ℕ} (h g : Fin n) : ℤ :=\n  (n : ℤ) - ((h.val : ℤ) - g.val) % (n : ℤ)\n\ndef IshidaCyclicBlocking.blocks {n : ℕ} (μ : Equiv.Perm (Fin n)) (g h : Fin n) : Prop :=\n  IshidaCyclicBlocking.rM g h < IshidaCyclicBlocking.rM g (μ g) ∧\n    IshidaCyclicBlocking.rW h g < IshidaCyclicBlocking.rW h (μ.symm h)\n\nnoncomputable def IshidaCyclicBlocking.B {n : ℕ} (μ : Equiv.Perm (Fin n)) : ℕ := by\n  classical\n  exact (Finset.univ.filter (fun gh : Fin n × Fin n => IshidaCyclicBlocking.blocks μ gh.1 gh.2)).card\n\n/-- The arc-lemma upper bound in arXiv:2609.17418v1, §7.1 and §8. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n → ∀ μ : Equiv.Perm (Fin n), IshidaCyclicBlocking.B μ ≤ (n - 1)^2 / 4\n",
+    "state": "preparing",
+    "target_digest": "3645a35878ed34fb6d0f6a11d391e13b822c2ef2d4dfa75a9da3a62dfca94691"
+  },
+  "target_id": "proposition"
+}

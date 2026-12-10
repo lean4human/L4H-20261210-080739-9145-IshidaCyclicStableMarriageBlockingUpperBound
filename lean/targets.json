@@ -24,6 +24,30 @@
           "value": "定理 5.3 构造了达到该界的匹配。上界因此确定 $\\beta(C_n)$ 的精确值，并解决 Shield-Core 猜想中关于循环偏好配置的等式。"
         }
       },
+      "review": {
+        "boundary_cases": "At n = 1 and n = 2 the right hand side is zero and all permutations are stable shifts. The premise 1 ≤ n excludes the zero-size case.",
+        "correspondence": {
+          "conclusion": "The blocking-pair count for each matching is at most the floor of (n − 1) squared divided by four, encoded by natural-number division.",
+          "correspondence": "The maximum β(C_n) is over the same finite nonempty family used by the Lean universal quantifier. Its upper bound is equivalent to the pointwise upper bound.",
+          "definitions": "Section 1.1 defines complete matchings, blocking pairs and their count. Equation (1) gives both cyclic ranks, and §1.2 fixes smaller rank as better.",
+          "hypotheses": "The positive natural size n indexes two equally large, strictly ranked complete sides. The matchings quantified are all bijections for the cyclic profile specified by equation (1).",
+          "reviewer": "site-review-lzbwHcCEml6YW0gn1AV_9tvABoPmVlCYv0sYY5iCsPk",
+          "scope": "This records the cyclic upper direction. Together with Ishida’s attaining construction, it determines β(C_n). The comparison of different strict profiles is a separate Shield-Core question.",
+          "source_statement": "After Proposition 7.1, Ishida asks whether the polarized matching is maximum-blocking. Section 8 states the corresponding upper bound on the cyclic maximum β(C_n)."
+        },
+        "dependencies": "The frozen target imports Mathlib for finite label sets, permutations, filtering and integer and natural arithmetic. The separate solution imports the fixed TrureTuring theorem.",
+        "domains": "Both labeled sides use Fin n, each complete matching is an Equiv.Perm (Fin n), ranks are integer-valued and the count and bound are natural-valued.",
+        "evidence": {
+          "audit_sha256": "688414954defa98dff80fbe408f8223d0d5077e8e3cb3ec8ad4c7190185f8d4a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b8422fc5ecaf9e7f716b91c30f0a3639d90b1fb9ec5db457a2782d4c7f02718b"
+        },
+        "nonvacuity": "The identity exists at each positive size, and Ishida’s polarized matching has one blocking pair at size three, where the bound is positive.",
+        "preparer": "site-publication-9bcf7ebe890621cae3270e766c02b89ed8ac73b0",
+        "reviewer": "site-review-lzbwHcCEml6YW0gn1AV_9tvABoPmVlCYv0sYY5iCsPk",
+        "source_sha256": "17c2818756a2019d21b2b59a36a3d507f2b474ac46cb2bca23a9fbddaae35038",
+        "target_digest": "3645a35878ed34fb6d0f6a11d391e13b822c2ef2d4dfa75a9da3a62dfca94691"
+      },
       "source": {
         "authors": [
           "Yoshiteru Ishida"
@@ -34,7 +58,7 @@
         "revision": "9bcf7ebe890621cae3270e766c02b89ed8ac73b0",
         "sha256": "17c2818756a2019d21b2b59a36a3d507f2b474ac46cb2bca23a9fbddaae35038"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3645a35878ed34fb6d0f6a11d391e13b822c2ef2d4dfa75a9da3a62dfca94691"
     }
   }
